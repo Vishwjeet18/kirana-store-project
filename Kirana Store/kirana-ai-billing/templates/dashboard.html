@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="panel">
+    <h1>Dashboard</h1>
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Invoices</h3>
+            <p>{{ summary.total_invoices }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Revenue</h3>
+            <p>Rs. {{ '%.2f'|format(summary.total_revenue) }}</p>
+        </div>
+    </div>
+
+    <h2>Recent Invoices</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for invoice in summary.recent %}
+            <tr>
+                <td>{{ invoice.id }}</td>
+                <td>{{ invoice.customer_name }}</td>
+                <td>{{ invoice.date[:10] }}</td>
+                <td>Rs. {{ invoice.total }}</td>
+                <td><a href="{{ url_for('invoice_view', invoice_id=invoice.id) }}">View</a></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No invoices yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

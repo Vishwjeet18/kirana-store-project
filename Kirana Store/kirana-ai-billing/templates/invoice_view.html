@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="panel">
+    <h1>Invoice #{{ invoice.id }}</h1>
+    <div class="invoice-meta">
+        <p><strong>Customer:</strong> {{ customer.name }}</p>
+        <p><strong>Phone:</strong> {{ customer.phone or '-' }}</p>
+        <p><strong>Date:</strong> {{ invoice.date[:10] }}</p>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name if item.name is defined else item['name'] }}</td>
+                <td>{{ item.qty if item.qty is defined else item['qty'] }}</td>
+                <td>{{ item.price if item.price is defined else item['price'] }}</td>
+                <td>{{ item.amount if item.amount is defined else item['amount'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="invoice-total">Total: Rs. {{ invoice.total }}</div>
+
+    {% if invoice.notes %}
+        <p class="invoice-notes"><strong>Notes:</strong> {{ invoice.notes }}</p>
+    {% endif %}
+
+    <div class="actions">
+        <a class="primary" href="{{ pdf_path }}" target="_blank">Download PDF</a>
+        <a class="secondary" href="{{ whatsapp_link }}" target="_blank">Send via WhatsApp</a>
+    </div>
+</section>
+{% endblock %}

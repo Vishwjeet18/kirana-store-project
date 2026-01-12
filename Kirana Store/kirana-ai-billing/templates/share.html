@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice {{ invoice_id }}</title>
+    <meta http-equiv="refresh" content="0; url={{ pdf_path }}">
+    <style>
+        body {
+            font-family: "Georgia", serif;
+            background: #f5f2ea;
+            color: #24343b;
+            display: grid;
+            place-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #ffffff;
+            padding: 24px 32px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        a {
+            color: #d1495b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <p>Opening your invoice...</p>
+        <p>If it does not open, <a href="{{ pdf_path }}">click here</a>.</p>
+    </div>
+</body>
+</html>
